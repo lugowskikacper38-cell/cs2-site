@@ -1,0 +1,932 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewpoart" content="width=device-width, initial-scale=1.0">
+	<title>CS2 Hub | Oficjalne Centrum Wiedzy</title>
+	<style>
+		:root {
+			--primary-orange: #ff9d00;
+			--bg-dark: #1e2127;
+			--card-bg: #1e2126;
+			--text-light: #e0e0e0;
+			--accent-blue: #4a90e2;
+		}
+		
+		body {
+			front-family: 'Segoe UI', Roboto, Helvetica, arial, sans-serif;
+			background-color: var(--bg-dark);
+			color: var(--text-light);
+			margin: 0;
+			line-height: 1.6;
+		}
+		/* Header & Navigation */
+		header {
+			background: linear-gradient(rgba(0,0,0,0.8), rgba(0,0,0,0.8)), url('hattps://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&q=80&w=2070') center/cover;
+			height: 400px;
+			dispaly: flex;
+			flex-direction: column;
+			align-items: center;
+			justify-content: conter;
+			border-bottom: 4px solid var(--primary-orange);
+			text-align: center;
+		}
+		
+		nav {
+			background: rgba(30, 33, 38, 0.9);
+			podding: 1rem;
+			position: sticky;
+			top: 0;
+			z-index: 100;
+			text-align: center;
+		}
+		
+		nav a {
+			color: white;
+			text-decoration: none;
+			margin: 0 20px;
+			font-weight: bold;
+			text-transform: uppercase;
+			transition: color 0.3s;
+		}
+		
+		nav a:hover {
+			color: var(--primary-orange);
+		}
+		
+		/* Main Content */
+		.container {
+			max-width: 1100px;
+			margin: 20px auto;
+			padding: 0 20px;
+		}
+		
+		h1 { font-size: 3.5rem; margin-bootom: #fff;}
+		h2 {color: var(--primary-orange); border-left: 5px solid var(--primary-orange); padding-left: 15px; }
+		
+		.grid {
+			display: grid;
+			grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+			gap: 20px;
+			margin-top: 30px;
+		}
+		
+		/* Cards */
+		.card {
+			background: var(--card-bg);
+            border-radius: 8px;
+            padding: 20px;
+            transition: transform 0.3s;
+            border-bottom: 2px solid transparent;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            border-bottom: 2px solid var(--accent-blue);
+        }
+
+        .highlight {
+            color: var(--primary-orange);
+            font-weight: bold;
+        }
+
+        /* Smoke/Feature List */
+        .feature-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .feature-list li {
+            background: #2a2e35;
+            margin: 10px 0;
+            padding: 15px;
+            border-radius: 5px;
+            display: flex;
+            align-items: center;
+        }
+
+        .feature-list li::before {
+            content: "▹";
+            color: var(--primary-orange);
+            font-size: 1.5rem;
+            margin-right: 15px;
+        }
+
+        footer {
+            background: #090a0c;
+            text-align: center;
+            padding: 40px;
+            margin-top: 50px;
+            font-size: 0.9rem;
+        }
+	.skin-gallery {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .skin-item {
+            background: #16191d;
+            border: 1px solid #333;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            padding: 15px;
+            overflow: hidden;
+        }
+
+        .skin-item img {
+            width: 200px;
+            height: auto;
+            margin-right: 25px;
+            filter: drop-shadow(0 0 10px rgba(255, 157, 0, 0.2));
+        }
+
+        .skin-info strong {
+            display: block;
+            font-size: 1.4rem;
+            color: #fff;
+        }
+
+        .skin-info .price {
+            color: #4cd137;
+            font-family: 'Courier New', monospace;
+            font-weight: bold;
+            font-size: 1.1rem;
+        }
+
+        @media (max-width: 600px) {
+            .skin-item { flex-direction: column; text-align: center; }
+            .skin-item img { margin-right: 0; margin-bottom: 15px; }
+        }	
+	
+			table th, table td {
+			padding: 15px;
+			text-align: left;
+		}
+
+		table tr:nth-child(even) {
+			background-color: #25282e;
+		}
+
+		#rangi li {
+			background: rgba(255,255,255,0.05);
+			padding: 10px;
+			border-radius: 4px;
+			font-weight: bold;
+		}
+	
+			h4 {
+			color: #4a90e2; /* Jasnoniebieski kolor dla detali */
+			font-size: 1.4rem;
+			margin-bottom: 10px;
+			text-transform: uppercase;
+			letter-spacing: 1px;
+			border-bottom: 1px solid #333;
+			padding-bottom: 5px;
+		}
+
+		.card h4 {
+			border-bottom: none; /* Wewnątrz kart nie potrzebujemy linii */
+			color: var(--primary-orange); /* W kartach lepiej pasuje pomarańcz */
+		}
+		
+		.command-box {
+			background: #1e2126;
+			padding: 20px;
+			border-radius: 8px;
+			border: 1px solid #333;
+			cursor: pointer;
+			position: relative;
+			transition: all 0.3s ease;
+		}
+
+		.command-box:hover {
+			background: #25282e;
+			border-color: var(--primary-orange);
+			transform: translateY(-3px);
+		}
+
+		.command-box code {
+			display: block;
+			background: #000;
+			color: #4cd137;
+			padding: 10px;
+			border-radius: 4px;
+			margin: 10px 0;
+			font-family: 'Courier New', monospace;
+			font-size: 0.9rem;
+			border-left: 3px solid var(--primary-orange);
+		}
+
+		.copy-badge {
+			font-size: 0.7rem;
+			background: #444;
+			color: #fff;
+			padding: 3px 8px;
+			border-radius: 3px;
+			text-transform: uppercase;
+			display: inline-block;
+			margin-top: 10px;
+		}
+
+		.command-box h4 {
+			margin-top: 0;
+			border-bottom: none; /* Reset dla spójności wewnątrz boksów */
+			font-size: 1.1rem;
+		}
+		
+		/* Płynne przewijanie dla całej strony */
+html {
+    scroll-behavior: smooth;
+}
+
+nav {
+    background: rgba(18, 20, 23, 0.95);
+    padding: 15px 0;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    text-align: center;
+    border-bottom: 2px solid var(--primary-orange);
+    backdrop-filter: blur(10px); /* Efekt rozmycia tła pod menu */
+}
+
+nav a {
+    color: #bbb;
+    text-decoration: none;
+    margin: 0 12px;
+    font-size: 0.85rem;
+    font-weight: bold;
+    text-transform: uppercase;
+    transition: all 0.3s ease;
+    padding: 5px 10px;
+    border-radius: 4px;
+}
+
+nav a:hover {
+    color: var(--primary-orange);
+    background: rgba(255, 157, 0, 0.1);
+}
+
+/* Dodatkowy margines dla sekcji, aby nagłówki nie chowały się pod menu po przewinięciu */
+section {
+    scroll-margin-top: 80px;
+}
+
+.wheel-container {
+    position: relative;
+    width: 350px;
+    height: 350px;
+    margin: 40px auto;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.wheel {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    background: #111;
+    border-radius: 50%;
+    overflow: hidden;
+    border: 5px solid #333;
+    transition: transform 0.5s ease;
+}
+
+.slice {
+    position: absolute;
+    width: 50%;
+    height: 50%;
+    transform-origin: bottom right;
+    transform: rotate(calc(72deg * var(--i))) skewY(-18deg); /* 360 / 5 sekcji = 72st */
+    background: var(--clr);
+    border: 1px solid rgba(0,0,0,0.2);
+    cursor: pointer;
+    transition: 0.3s;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.slice:hover {
+    filter: brightness(1.2);
+    transform: rotate(calc(72deg * var(--i))) skewY(-18deg) scale(1.05);
+}
+
+.slice span {
+    position: absolute;
+    transform: skewY(18deg) rotate(35deg); /* Prostowanie tekstu */
+    left: 20px;
+    top: 40px;
+    font-weight: bold;
+    color: #000;
+    font-size: 0.8rem;
+}
+
+.wheel-center {
+    position: absolute;
+    width: 80px;
+    height: 80px;
+    background: #1a1d23;
+    border: 4px solid #333;
+    border-radius: 50%;
+    z-index: 10;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-weight: bold;
+    color: var(--primary-orange);
+}
+
+.weapon-cat {
+    padding: 20px;
+    background: #1a1d23;
+    margin-bottom: 20px;
+    border-radius: 8px;
+    scroll-margin-top: 120px;
+    border-left: 4px solid var(--primary-orange);
+}
+		
+	</style>
+</head>
+<body>
+
+    <header>
+        <h1>COUNTER-STRIKE 2</h1>
+        <p>Nowa era taktycznych strzelanek na silniku Source 2</p>
+    </header>
+	
+	<nav>
+        <a href="#mechanika">Mechanika</a>
+        <a href="#mapy">Mapy</a>
+        <a href="#technologia">Technologia</a>	
+    </nav>
+
+<nav>
+    <a href="#mechanika">Podstawy</a>
+    <a href="#skiny">Rynek</a>
+    <a href="#bomb-timer">Timer C4</a>
+    <a href="#taktyka">Planer Map</a>
+    <a href="#challenges">Wyzwania</a>
+    <a href="#crosshair-gen">Celownik</a>
+    <a href="#news">Aktualizacje</a>
+</nav>   
+
+<nav>
+    <a href="#buy-assistant">Asystent Zakupów</a>
+    <a href="#live-feed">Relacja Live</a>
+</nav>
+
+   <div class="container">
+        
+        
+	<section id="mechanika">
+            <h2>Przełomowa Mechanika</h2>
+            <p>CS2 to nie tylko odświeżona grafika, to przede wszystkim ewolucja rozgrywki, która definiowała e-sport przez ostatnie dwie dekady. Największą zmianą są <span class="highlight">dynamiczne granaty dymne</span>, które reagują na oświetlenie, wystrzały i wybuchy.</p>
+            
+			<h3 style="margin-top: 40px; color: var(--primary-orange);">Najcenniejsze Skiny (Podgląd Techniczny)</h3>
+<div class="skin-gallery">
+    
+    <div class="skin-item">
+        <div style="width: 200px; height: 120px; background: linear-gradient(45deg, #ffd700, #b8860b); border-radius: 8px; display: flex; align-items: center; justify-content: center; margin-right: 20px; box-shadow: 0 0 15px rgba(255,215,0,0.3);">
+            <span style="color: black; font-weight: bold; font-size: 4rem;">AWP</span>
+        </div>
+        <div class="skin-info">
+            <strong style="color: white; font-size: 1.3rem;">AWP | Dragon Lore</strong>
+            <span class="price" style="color: #4cd137;">Cena: $15,000 - $500,000+</span>
+            <p>Najbardziej ikoniczny skin w historii. W CS2 zyskał nowe, złote refleksy dzięki silnikowi Source 2.</p>
+        </div>
+    </div>
+
+    <div class="skin-item">
+        <div style="width: 200px; height: 120px; background: linear-gradient(45deg, #ff004c, #700022); border-radius: 8px; display: flex; align-items: center; justify-content: center; margin-right: 20px; box-shadow: 0 0 15px rgba(255,0,76,0.3);">
+            <span style="color: white; font-weight: bold; font-size: 3rem;">KNIFE</span>
+        </div>
+        <div class="skin-info">
+            <strong style="color: white; font-size: 1.3rem;">Karambit | Doppler Ruby</strong>
+            <span class="price" style="color: #4cd137;">Cena: ~$12,000</span>
+            <p>Głęboka czerwień i wysoki połysk. Noże typu Doppler to obecnie jedne z najdroższych przedmiotów kolekcjonerskich.</p>
+        </div>
+    </div>
+
+    <div class="skin-item">
+        <div style="width: 200px; height: 120px; background: linear-gradient(45deg, #00d4ff, #003e4a); border-radius: 8px; display: flex; align-items: center; justify-content: center; margin-right: 20px; box-shadow: 0 0 15px rgba(0,212,255,0.3);">
+            <span style="color: white; font-weight: bold; font-size: 3.5rem;">AK-47</span>
+        </div>
+        <div class="skin-info">
+            <strong style="color: white; font-size: 1.3rem;">AK-47 | Case Hardened (Blue Gem)</strong>
+            <span class="price" style="color: #4cd137;">Cena: do $1,000,000</span>
+            <p>Wartość zależy od ilości niebieskiego koloru na broni. Unikalne wzory (patterns) są bezcenne.</p>
+        </div>
+    </div>
+
+</div>
+            
+		<section id="ustawienia" style="margin-top: 60px;">
+    <h2>Optymalizacja i Wydajność (FPS)</h2>
+    <p>CS2 na silniku Source 2 jest bardziej wymagający niż CS:GO. Oto kluczowe ustawienia, które poprawią Twoją płynność:</p>
+    
+    <table style="width:100%; border-collapse: collapse; margin-top: 20px; background: var(--card-bg);">
+        <thead>
+            <tr style="background: var(--primary-orange); color: black;">
+                <th style="padding: 10px; text-align: left;">Ustawienie</th>
+                <th style="padding: 10px; text-align: left;">Zalecana opcja</th>
+                <th style="padding: 10px; text-align: left;">Efekt</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr style="border-bottom: 1px solid #333;">
+                <td style="padding: 10px;">Tryb Antyaliasingu</td>
+                <td style="padding: 10px;">4x MSAA</td>
+                <td style="padding: 10px;">Balans między wyglądem a FPS</td>
+            </tr>
+            <tr style="border-bottom: 1px solid #333;">
+                <td style="padding: 10px;">FidelityFX Super Resolution</td>
+                <td style="padding: 10px;">Wyłączone (Native)</td>
+                <td style="padding: 10px;">Najwyższa ostrość obrazu</td>
+            </tr>
+            <tr style="border-bottom: 1px solid #333;">
+                <td style="padding: 10px;">NVIDIA Reflex Low Latency</td>
+                <td style="padding: 10px;">Włączone + Boost</td>
+                <td style="padding: 10px;">Minimalne opóźnienie myszki</td>
+            </tr>
+        </tbody>
+    </table>
+</section>
+		
+		<section id="rangi" style="margin-top: 60px;">
+    <h2>System Rankingowy: CS Rating</h2>
+    <div style="background: linear-gradient(90deg, #1e2126 0%, #2c3e50 100%); padding: 20px; border-radius: 10px; border-right: 4px solid #4a90e2;">
+        <p>W CS2 klasyczne rangi (Silver, Global) zostały zastąpione w trybie Premier przez <strong>CS Rating</strong> – punkty od 0 do 35,000+.</p>
+        <ul style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; list-style: none; padding: 0;">
+            <li style="color: #b0c4de;">0 - 4,999: <span style="color: #ccc;">Szary (Początkujący)</span></li>
+            <li style="color: #4a90e2;">5,000 - 9,999: <span style="color: #4a90e2;">Niebieski</span></li>
+            <li style="color: #8847ff;">10,000 - 14,999: <span style="color: #8847ff;">Fioletowy</span></li>
+            <li style="color: #d32ce6;">15,000 - 19,999: <span style="color: #d32ce6;">Różowy</span></li>
+            <li style="color: #eb4b4b;">20,000 - 24,999: <span style="color: #eb4b4b;">Czerwony (Elite)</span></li>
+            <li style="color: #ffd700;">25,000+: <span style="color: #ffd700;">Złoty (Top World)</span></li>
+        </ul>
+    </div>
+</section>
+		
+		<section id="konsola" style="margin-top: 60px; background: #000; padding: 20px; border-radius: 5px; border: 1px solid #333;">
+    <h3 style="color: #00ff00; font-family: monospace;">> terminal_pro_commands_</h3>
+    <p style="font-family: monospace; color: #aaa;">Przydatne komendy do konsoli (~):</p>
+    <div style="background: #111; padding: 15px; border-left: 3px solid #00ff00; font-family: 'Courier New', monospace; font-size: 0.9rem;">
+        <div><span style="color: #00ff00;">cq_netgraph 1</span> - Wyświetla informacje o połączeniu i FPS</div>
+        <div><span style="color: #00ff00;">cl_drawhud 1</span> - Włącza/wyłącza interfejs</div>
+        <div><span style="color: #00ff00;">sensitivity 1.5</span> - Szybka zmiana czułości myszki</div>
+        <div><span style="color: #00ff00;">disconnect</span> - Szybkie wyjście z serwera</div>
+    </div>
+</section>
+		
+		<section id="detale-taktyczne" style="margin-top: 60px;">
+    <h2>Zaawansowane Aspekty Gry</h2>
+
+    <div class="grid">
+        <div class="card">
+            <h4>Nowy System Zakupów</h4>
+            <p>W CS2 wprowadzono system "Loadout". Przed meczem wybierasz 15 broni (5 pistoletów, 5 średnich, 5 karabinów), które zabierzesz na pole bitwy. <span class="highlight">Możesz teraz sprzedać omyłkowo kupioną broń</span>, jeśli nie minął czas na zakupy.</p>
+        </div>
+
+        <div class="card">
+            <h4>Architektura Sub-Tick</h4>
+            <p>Valve odeszło od sztywnego podziału na 64 lub 128 ticków. Dzięki systemowi sub-tick, serwer rejestruje Twoje akcje (strzał, skok) <span class="highlight">dokładnie w momencie ich wykonania</span>, co teoretycznie eliminuje opóźnienia między klatkami obrazu.</p>
+        </div>
+    </div>
+
+    <div style="margin-top: 40px;">
+        <h4>Analiza Granatów Wolumetrycznych</h4>
+        <p>Dym w CS2 reaguje na otoczenie. Oto co musisz wiedzieć:</p>
+        <ul class="feature-list">
+            <li><strong>Rozwiewanie dymu:</strong> Każdy granat HE (odłamkowy) usuwa dym na około 2 sekundy w promieniu wybuchu.</li>
+            <li><strong>Prześwity:</strong> Strzelanie przez dym tworzy w nim małe otwory, przez które możesz dostrzec sylwetkę przeciwnika.</li>
+            <li><strong>Wypełnianie przestrzeni:</strong> Dym nie "wchodzi" w ściany, ale naturalnie wypełnia klatki schodowe i wąskie przejścia.</li>
+        </ul>
+    </div>
+</section>
+		
+		<section id="sprzet" style="margin-top: 60px;">
+    <h2>Profesjonalne Przygotowanie</h2>
+
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 30px;">
+        <div>
+            <h4>Wybór Monitora</h4>
+            <p>W 2026 roku standardem w CS2 jest odświeżanie <strong>360Hz lub 540Hz</strong>. Nowy silnik oferuje tak płynną animację, że różnica między 144Hz a 360Hz jest bardziej zauważalna niż w poprzednich wersjach gry.</p>
+        </div>
+
+        <div>
+            <h4>Audio i Pozycjonowanie</h4>
+            <p>CS2 posiada przebudowany system dźwięku przestrzennego. Zaleca się ustawienie opcji <strong>L/R Isolation na 50-70%</strong>, co pozwala lepiej wyczuć, czy przeciwnik znajduje się przed Tobą, czy za Tobą.</p>
+        </div>
+    </div>
+</section>
+		
+		<section id="porownanie" style="margin-top: 60px;">
+    <h2>CS2 vs Reszta Świata</h2>
+    <p>Choć rynek strzelanek taktycznych jest nasycony, CS2 utrzymuje pozycję lidera dzięki unikalnej fizyce i czystej mechanice strzelania. Zobacz, jak wypada na tle innych gigantów:</p>
+
+    <div class="grid">
+        <div class="card">
+            <h4>Valorant: Magia vs Realizm</h4>
+            <p>W przeciwieństwie do Valoranta, CS2 opiera się wyłącznie na ekwipunku, a nie na umiejętnościach postaci (agentów). Tutaj każdy ma te same szanse, a o zwycięstwie decyduje <span class="highlight">precyzja i opanowanie odrzutu (recoil)</span>, a nie rzucanie czarów.</p>
+        </div>
+
+        <div class="card">
+            <h4>R6 Siege: Destrukcja otoczenia</h4>
+            <p>Podczas gdy w Siege możesz zniszczyć niemal każdą ścianę, CS2 stawia na statyczne mapy z dynamicznymi elementami (jak dym). Dzięki temu mecze w CS2 są bardziej przewidywalne e-sportowo i opierają się na wyuczonych <span class="highlight">line-upach granatów</span>.</p>
+        </div>
+
+        <div class="card">
+            <h4>Call of Duty: Tempo rozgrywki</h4>
+            <p>CS2 to gra cierpliwości. W CoD dominuje "run and gun", podczas gdy w Counter-Strike'u kluczowe jest <span class="highlight">shiftowanie</span> (ciche chodzenie) i nasłuchiwanie kroków przeciwnika. Jeden błąd w CS2 oznacza czekanie na kolejną rundę.</p>
+        </div>
+    </div>
+
+    <div style="margin-top: 40px; background: rgba(74, 144, 226, 0.1); padding: 25px; border-radius: 10px;">
+        <h4>Dziedzictwo i Silnik Source 2</h4>
+        <p>Warto zauważyć, że wiele nowoczesnych gier zapożyczyło system skrzynek i skinów właśnie z serii Counter-Strike. Jednak dzięki przejściu na <strong>Source 2</strong>, CS2 oferuje teraz fizykę wody i światła, która dorównuje najnowszym produkcjom AAA, zachowując przy tym legendarne "czucie" gry znane od 1999 roku.</p>
+    </div>
+
+    <div style="margin-top: 30px;">
+        <h4>Dlaczego gracze wybierają CS2?</h4>
+        <ul class="feature-list">
+            <li><strong>Ekonomia:</strong> Unikalny system zarządzania funduszami, którego brakuje w szybkich shooterach jak Overwatch czy Apex Legends.</li>
+            <li><strong>Rynek:</strong> Możliwość odsprzedaży przedmiotów (skinów) na Steam – w większości innych gier pieniądze wydane na kosmetykę są "zamrożone" na koncie.</li>
+            <li><strong>Społeczność:</strong> Setki tysięcy map treningowych i serwerów społeczności w warsztacie (Workshop), których próżno szukać u zamkniętej konkurencji.</li>
+        </ul>
+    </div>
+</section>
+		
+		<section id="buy-assistant" style="margin-top: 80px; scroll-margin-top: 100px;">
+    <h2>Asystent Taktyczny Zakupów</h2>
+    <div style="background: #1e2126; padding: 30px; border-radius: 15px; border: 1px solid #444;">
+        <h4>Ile masz funduszy?</h4>
+        <input type="number" id="moneyInput" placeholder="Wpisz kwotę (np. 3500)" style="width: 100%; padding: 15px; background: #000; color: #4cd137; border: 1px solid #555; font-size: 1.2rem; margin-bottom: 20px;">
+        <button onclick="getBuyAdvice()" style="width: 100%; background: #4a90e2; color: white; border: none; padding: 15px; font-weight: bold; cursor: pointer; border-radius: 5px;">POBIERZ PORADĘ</button>
+        
+        <div id="advice-output" style="margin-top: 20px; padding: 20px; background: rgba(0,0,0,0.3); border-radius: 10px; display: none;">
+            <h4 id="advice-title" style="color: var(--primary-orange);">Strategia:</h4>
+            <p id="advice-text"></p>
+        </div>
+    </div>
+</section>
+		
+		<section id="buy-wheel-section" style="margin-top: 80px; text-align: center; scroll-margin-top: 100px;">
+    <h2>Interaktywne Menu Zakupów</h2>
+    <p>Kliknij sekcję na kole, aby dowiedzieć się więcej o danej kategorii uzbrojenia.</p>
+
+    <div class="wheel-container">
+        <div class="wheel">
+            <div class="slice" onclick="location.href='#pistols'" style="--i:0; --clr:#ff9d00;"><span>PISTOLETY</span></div>
+            <div class="slice" onclick="location.href='#heavy'" style="--i:1; --clr:#ffae00;"><span>CIĘŻKIE</span></div>
+            <div class="slice" onclick="location.href='#smgs'" style="--i:2; --clr:#ffc100;"><span>SMG</span></div>
+            <div class="slice" onclick="location.href='#rifles'" style="--i:3; --clr:#ffd700;"><span>KARABINY</span></div>
+            <div class="slice" onclick="location.href='#gear'" style="--i:4; --clr:#ffea00;"><span>SPRZĘT</span></div>
+        </div>
+        <div class="wheel-center">CS2</div>
+    </div>
+
+    <div id="weapon-info" style="margin-top: 50px; text-align: left;">
+        
+        <div id="pistols" class="weapon-cat">
+            <h4>Kategoria: Pistolety</h4>
+            <p>Podstawa każdej rundy pistoletowej i "eco". W CS2 kluczowe są <strong>USP-S</strong> (celność) oraz <strong>P250</strong> (przebicie pancerza).</p>
+        </div>
+
+        <div id="heavy" class="weapon-cat">
+            <h4>Kategoria: Broń Ciężka</h4>
+            <p>Obejmuje strzelby i KM-y. <strong>XM1014</strong> dominuje w bliskich starciach, oferując ogromną siłę ognia w ruchu.</p>
+        </div>
+
+        <div id="smgs" class="weapon-cat">
+            <h4>Kategoria: Pistolety Maszynowe</h4>
+            <p>Najlepszy wybór na rundy "anti-eco". <strong>MP9</strong> oraz <strong>MAC-10</strong> zapewniają wysokie nagrody za zabójstwo ($600).</p>
+        </div>
+
+        <div id="rifles" class="weapon-cat">
+            <h4>Kategoria: Karabiny</h4>
+            <p>Królestwo <strong>AK-47</strong> i <strong>M4A1-S</strong>. To tutaj decydują się losy meczu. Wymagają perfekcyjnego opanowania odrzutu.</p>
+        </div>
+
+        <div id="gear" class="weapon-cat">
+            <h4>Kategoria: Wyposażenie</h4>
+            <p>Granaty, Kamizelka i Defuse Kit. <span class="highlight">Nigdy nie zapominaj o Kevlarze</span> – bez niego strzały powodują "aim punch".</p>
+        </div>
+
+    </div>
+</section>
+		
+		<section id="interaktywne" style="margin-top: 60px; background: #16191d; padding: 30px; border-radius: 15px; border: 1px dashed var(--accent-blue);">
+    <h2>Centrum Interaktywne</h2>
+
+    <div style="margin-bottom: 50px;">
+        <h4>Kalkulator Ekonomii Rundy</h4>
+        <p>Sprawdź, ile pieniędzy otrzymasz w następnej rundzie, aby zaplanować zakupy (Full Buy vs Eco).</p>
+        
+        <div style="background: #1e2126; padding: 20px; border-radius: 10px;">
+            <label>Wynik ostatniej rundy:</label><br>
+            <select id="roundResult" style="width: 100%; padding: 10px; margin: 10px 0; background: #000; color: white; border: 1px solid #444;">
+                <option value="3250">Wygrana (Eliminacja drużyny)</option>
+                <option value="3500">Wygrana (Detonacja bomby)</option>
+                <option value="1400">Przegrana (1. z rzędu)</option>
+                <option value="1900">Przegrana (2. z rzędu)</option>
+                <option value="2400">Przegrana (3. z rzędu)</option>
+                <option value="2900">Przegrana (4. z rzędu)</option>
+                <option value="3400">Przegrana (Limit: 5+ z rzędu)</option>
+            </select>
+            <button onclick="calculateEconomy()" style="background: var(--primary-orange); color: black; border: none; padding: 10px 20px; font-weight: bold; cursor: pointer; border-radius: 5px; width: 100%;">OBLICZ PRZYCHÓD</button>
+            <p id="ecoResult" style="margin-top: 15px; font-size: 1.2rem; text-align: center; color: #4cd137; font-weight: bold;"></p>
+        </div>
+    </div>
+
+    <div>
+        <h4>Quiz: Czy jesteś ekspertem CS2?</h4>
+        <div id="quizContainer" style="background: #1e2126; padding: 20px; border-radius: 10px; text-align: center;">
+            <p id="quizQuestion">Jaka jest maksymalna kwota pieniędzy, jaką może posiadać gracz w trakcie meczu?</p>
+            <div id="quizOptions">
+                <button onclick="checkQuiz(false)" style="margin: 5px; padding: 10px; background: #333; color: white; border: 1px solid #555; cursor: pointer;">$10,000</button>
+                <button onclick="checkQuiz(true)" style="margin: 5px; padding: 10px; background: #333; color: white; border: 1px solid #555; cursor: pointer;">$16,000</button>
+                <button onclick="checkQuiz(false)" style="margin: 5px; padding: 10px; background: #333; color: white; border: 1px solid #555; cursor: pointer;">$20,000</button>
+            </div>
+            <p id="quizFeedback" style="margin-top: 15px; font-weight: bold;"></p>
+        </div>
+    </div>
+</section>
+		
+		<script>
+    // Logika Kalkulatora
+    function calculateEconomy() {
+        const value = document.getElementById('roundResult').value;
+        const feedback = document.getElementById('ecoResult');
+        feedback.innerText = "W następnej rundzie otrzymasz: $" + value;
+    }
+
+    // Logika Quizu
+    function checkQuiz(isCorrect) {
+        const feedback = document.getElementById('quizFeedback');
+        if (isCorrect) {
+            feedback.innerText = "Poprawna odpowiedź! Limit to $16,000.";
+            feedback.style.color = "#4cd137";
+        } else {
+            feedback.innerText = "Błąd! Spróbuj ponownie.";
+            feedback.style.color = "#ff4d4d";
+        }
+    }
+</script>
+		
+		<section id="kopiowanie-komend" style="margin-top: 60px;">
+    <h2>Profesjonalna Biblioteka Komend</h2>
+    <p>Kliknij w dowolne pole poniżej, aby natychmiast skopiować komendę do schowka i wkleić ją w konsoli CS2.</p>
+
+    <div class="grid">
+        <div class="command-box" onclick="copyCmd('cq_netgraph 1', this)">
+            <h4>Monitoring Sieci</h4>
+            <code>cq_netgraph 1</code>
+            <p>Pokazuje wykres opóźnień i stabilności połączenia w prawym górnym rogu.</p>
+            <span class="copy-badge">Kliknij, aby skopiować</span>
+        </div>
+
+        <div class="command-box" onclick="copyCmd('cl_showfps 1', this)">
+            <h4>Licznik FPS</h4>
+            <code>cl_showfps 1</code>
+            <p>Prosty licznik klatek na sekundę. Użyj '0', aby wyłączyć.</p>
+            <span class="copy-badge">Kliknij, aby skopiować</span>
+        </div>
+
+        <div class="command-box" onclick="copyCmd('unbind mwheelup; unbind mwheeldown; bind mwheelup +jump; bind mwheeldown +jump', this)">
+            <h4>Bind na Skok (Scroll)</h4>
+            <code>bind mwheelup +jump...</code>
+            <p>Umożliwia skakanie scrollem myszki – niezbędne do płynnego Bunnyhopa.</p>
+            <span class="copy-badge">Kliknij, aby skopiować</span>
+        </div>
+
+        <div class="command-box" onclick="copyCmd('cl_silencer_mode 0', this)">
+            <h4>Blokada Zdejmowania Tłumika</h4>
+            <code>cl_silencer_mode 0</code>
+            <p>Zapobiega przypadkowemu zdjęciu tłumika w ferworze walki (M4A1-S / USP-S).</p>
+            <span class="copy-badge">Kliknij, aby skopiować</span>
+        </div>
+    </div>
+</section>
+
+<script>
+    function copyCmd(text, element) {
+        // Kopiowanie do schowka
+        navigator.clipboard.writeText(text).then(() => {
+            // Zmiana wyglądu plakietki na chwilę
+            const badge = element.querySelector('.copy-badge');
+            const originalText = badge.innerText;
+            badge.innerText = "SKOPIOWANO!";
+            badge.style.background = "#4cd137";
+            
+            setTimeout(() => {
+                badge.innerText = originalText;
+                badge.style.background = "#444";
+            }, 2000);
+        });
+    }
+</script>
+		
+		<section id="case-simulator" style="margin-top: 60px; background: radial-gradient(circle, #2c3e50 0%, #000000 100%); padding: 40px; border-radius: 20px; border: 2px solid #5e42a6; text-align: center;">
+    <h2>Symulator Skrzynki CS2</h2>
+    <p>Spróbuj swojego szczęścia! Czy uda Ci się trafić legendarne złoto?</p>
+
+    <div style="margin: 30px auto; max-width: 500px; padding: 20px; background: rgba(0,0,0,0.6); border-radius: 15px; border: 1px solid #333;">
+        <div id="case-display" style="height: 150px; display: flex; align-items: center; justify-content: center; font-size: 4rem; margin-bottom: 20px;">
+            📦
+        </div>
+        <h4 id="item-name">Kliknij przycisk, aby otworzyć!</h4>
+        <p id="item-rarity" style="font-weight: bold; text-transform: uppercase; letter-spacing: 2px;"></p>
+        
+        <button onclick="openCase()" style="background: #5e42a6; color: white; border: none; padding: 15px 40px; font-size: 1.2rem; font-weight: bold; cursor: pointer; border-radius: 50px; transition: 0.3s; box-shadow: 0 5px 15px rgba(94, 66, 166, 0.4);">
+            OTWÓRZ SKRZYNKĘ ($2.49)
+        </button>
+    </div>
+
+    <div id="history" style="margin-top: 20px; font-size: 0.9rem; color: #888;">
+        <h4>Ostatnie dropy:</h4>
+        <div id="drop-list"></div>
+    </div>
+</section>
+		
+		<section style="margin-top: 40px;">
+    <h4>Słowniczek Pojęć</h4>
+    <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+        <span style="border: 1px solid #333; padding: 5px 10px; border-radius: 15px;"><strong>Rush:</strong> Szybki atak na jeden punkt.</span>
+        <span style="border: 1px solid #333; padding: 5px 10px; border-radius: 15px;"><strong>Eco:</strong> Runda bez zakupów, oszczędzanie kasy.</span>
+        <span style="border: 1px solid #333; padding: 5px 10px; border-radius: 15px;"><strong>Exit Frags:</strong> Zabijanie wrogów uciekających przed wybuchem bomby.</span>
+        <span style="border: 1px solid #333; padding: 5px 10px; border-radius: 15px;"><strong>Clutch:</strong> Sytuacja, w której ostatni żywy gracz wygrywa przeciwko wielu wrogom.</span>
+    </div>
+</section>
+		
+		<section id="crosshair-gen" style="margin-top: 60px; background: #1e2126; padding: 30px; border-radius: 15px; border-left: 5px solid var(--primary-orange);">
+    <h2>Konfigurator Celownika</h2>
+    <p>Dostosuj swój celownik i zobacz, jak będzie wyglądał w grze.</p>
+
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center;">
+        
+        <div id="preview-area" style="width: 100%; height: 250px; background: url('https://images.unsplash.com/photo-1542751371-adc38448a05e?q=80&w=500') center; background-size: cover; display: flex; align-items: center; justify-content: center; border-radius: 10px; border: 2px solid #000; position: relative;">
+            <div id="crosshair-preview" style="background: lime; position: absolute;">
+                <div id="ch-top" style="position: absolute; background: inherit; width: 2px; height: 10px; top: -12px; left: 0;"></div>
+                <div id="ch-bottom" style="position: absolute; background: inherit; width: 2px; height: 10px; bottom: -12px; left: 0;"></div>
+                <div id="ch-left" style="position: absolute; background: inherit; width: 10px; height: 2px; left: -12px; top: 4px;"></div>
+                <div id="ch-right" style="position: absolute; background: inherit; width: 10px; height: 2px; right: -12px; top: 4px;"></div>
+            </div>
+        </div>
+
+        <div class="controls">
+            <h4>Ustawienia Wizualne</h4>
+            <label>Kolor:</label>
+            <input type="color" id="chColor" value="#00ff00" oninput="updateCrosshair()" style="width: 100%; margin-bottom: 15px;">
+            
+            <h4>Rozmiar i Grubość</h4>
+            <label>Długość ramion:</label>
+            <input type="range" id="chSize" min="2" max="20" value="10" oninput="updateCrosshair()" style="width: 100%;">
+            
+            <label>Przerwa (Gap):</label>
+            <input type="range" id="chGap" min="-5" max="10" value="2" oninput="updateCrosshair()" style="width: 100%;">
+        </div>
+    </div>
+</section>
+
+<script>
+function updateCrosshair() {
+    const color = document.getElementById('chColor').value;
+    const size = document.getElementById('chSize').value + "px";
+    const gap = (parseInt(document.getElementById('chGap').value) + 10) + "px";
+    const crosshair = document.getElementById('crosshair-preview');
+    
+    // Aktualizacja kolorów
+    crosshair.style.background = color;
+    document.getElementById('ch-top').style.background = color;
+    document.getElementById('ch-bottom').style.background = color;
+    document.getElementById('ch-left').style.background = color;
+    document.getElementById('ch-right').style.background = color;
+
+    // Aktualizacja rozmiarów (uproszczona)
+    document.getElementById('ch-top').style.height = size;
+    document.getElementById('ch-bottom').style.height = size;
+    document.getElementById('ch-left').style.width = size;
+    document.getElementById('ch-right').style.width = size;
+
+    // Aktualizacja przerwy (gap)
+    document.getElementById('ch-top').style.top = "-" + (parseInt(size) + parseInt(gap)/2) + "px";
+    document.getElementById('ch-bottom').style.bottom = "-" + (parseInt(size) + parseInt(gap)/2) + "px";
+    document.getElementById('ch-left').style.left = "-" + (parseInt(size) + parseInt(gap)/2) + "px";
+    document.getElementById('ch-right').style.right = "-" + (parseInt(size) + parseInt(gap)/2) + "px";
+}
+</script>
+		
+		<section id="bomb-timer" style="margin-top: 60px; text-align: center; background: #000; padding: 30px; border-radius: 15px; border: 2px solid #eb4b4b;">
+    <h4>Live Bomb Timer (40s)</h4>
+    <div id="timer-display" style="font-size: 5rem; font-family: 'Courier New', monospace; color: #eb4b4b; text-shadow: 0 0 20px #ff0000;">40.00</div>
+    <button onclick="startTimer()" style="background: #eb4b4b; color: white; border: none; padding: 15px 30px; cursor: pointer; font-weight: bold; border-radius: 5px;">URUCHOM TIMER (C4 PLANTED)</button>
+</section>
+
+<script>
+    function startTimer() {
+        let timeLeft = 40.00;
+        const display = document.getElementById('timer-display');
+        const interval = setInterval(() => {
+            timeLeft -= 0.01;
+            display.innerText = timeLeft.toFixed(2);
+            if (timeLeft <= 10) display.style.animation = "blink 0.5s infinite";
+            if (timeLeft <= 0) {
+                clearInterval(interval);
+                display.innerText = "BOOM";
+                display.style.animation = "none";
+            }
+        }, 10);
+    }
+</script>
+		
+		<section id="challenges" style="margin-top: 60px; background: rgba(255, 157, 0, 0.05); padding: 25px; border: 1px solid var(--primary-orange);">
+    <h4>Challenge Generator</h4>
+    <p id="challenge-text" style="font-style: italic; font-size: 1.2rem;">Kliknij, aby wylosować wyzwanie na następną rundę!</p>
+    <button onclick="generateChallenge()" style="background: transparent; border: 1px solid var(--primary-orange); color: var(--primary-orange); padding: 10px 20px; cursor: pointer;">LOSUJ WYZWANIE</button>
+</section>
+
+<script>
+    function generateChallenge() {
+        const tasks = [
+            "Graj tylko pistoletem przez całą rundę.",
+            "Nie możesz przeładowywać broni (tylko jeden magazynek!).",
+            "Musisz wyrzucić broń i grać tą, którą znajdziesz u wroga.",
+            "Nie używaj klawisza SHIFT przez całą rundę.",
+            "Wyrzuć granat dymny pod siebie w każdej walce."
+        ];
+        document.getElementById('challenge-text').innerText = tasks[Math.floor(Math.random() * tasks.length)];
+    }
+</script>
+		
+		<section id="taktyka" style="margin-top: 60px;">
+    <h2>Planer Taktyczny Mirage</h2>
+    <p>Przeciągaj punkty, aby zaplanować wejście na stronę A.</p>
+    
+    <div id="map-canvas" style="width: 100%; height: 400px; background: url('https://i.imgur.com/83pZ7vC.jpeg') center/cover; position: relative; border: 3px solid #444; border-radius: 15px; overflow: hidden;">
+        <div class="player-dot" style="top: 80%; left: 10%; background: #00ff00;" draggable="true">P1</div>
+        <div class="player-dot" style="top: 85%; left: 15%; background: #00ff00;" draggable="true">P2</div>
+        <div class="player-dot" style="top: 10%; left: 80%; background: #ff0000;">A</div>
+    </div>
+    
+    <style>
+        .player-dot {
+            width: 30px; height: 30px; border-radius: 50%; position: absolute;
+            display: flex; align-items: center; justify-content: center;
+            font-weight: bold; color: black; cursor: move; border: 2px solid white;
+        }
+    </style>
+</section>
+		
+		<div class="grid">
+                <div class="card">
+                    <h3>Sub-tick Updates</h3>
+                    <p>Serwer wie dokładnie, w którym momencie oddałeś strzał lub rzuciłeś granat. Ruch i strzelanie są teraz bardziej responsywne niż kiedykolwiek wcześniej.</p>
+                </div>
+                <div class="card">
+                    <h3>Reaktywny Dym</h3>
+                    <p>Dym jest teraz wolumetrycznym obiektem 3D. Możesz "wybić" w nim dziurę granatem odłamkowym lub pociskami, aby na chwilę odsłonić pozycję wroga.</p>
+                </div>
+                <div class="card">
+                    <h3>Odświeżony Ekwipunek</h3>
+                    <p>Nowy system zakupów w formie przejrzystej siatki oraz możliwość zwrotu zakupionego sprzętu przed rozpoczęciem rundy.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="mapy" style="margin-top: 60px;">
+            <h2>Ewolucja Map</h2>
+            <p>Mapy w CS2 zostały podzielone na trzy kategorie, zależnie od stopnia wprowadzonych zmian:</p>
+            <ul class="feature-list">
+                <li><strong>Kamienie milowe:</strong> Klasyki (np. Dust II), gdzie poprawiono jedynie oświetlenie i czytelność postaci.</li>
+                <li><strong>Ulepszone:</strong> Mapy wykorzystujące system oświetlenia Source 2 z realistycznymi odbiciami i materiałami (np. Overpass).</li>
+                <li><strong>Przebudowane:</strong> Najstarsze mapy stworzone całkowicie od zera przy użyciu wszystkich nowych narzędzi (np. Italy).</li>
+            </ul>
+        </section>
+
+        <section id="technologia" style="margin-top: 60px;">
+            <h2>Silnik Source 2</h2>
+            <p>Dzięki nowemu silnikowi, twórcy treści i gracze otrzymują narzędzia, które wcześniej były nieosiągalne. Ulepszone efekty wody, ognia i krwi sprawiają, że pole bitwy wygląda niezwykle realistycznie.</p>
+        </div>
+
+    </div>
+
+    <footer>
+        <p>&copy; 2024 CS2 Hub Fan Project. Wszystkie znaki towarowe należą do Valve Corporation.</p>
+    </footer>
+
+	<footer>
+		<div style="margin-bottom: 20px;">
+			<a href="#" style="color: var(--primary-orange); text-decoration: none; font-weight: bold;">
+				<h4>↑ POWRÓT NA GÓRĘ</h4>
+			</a>
+		</div>
+		<p>&copy; 2026 CS2 Hub - Twój profesjonalny przewodnik po Counter-Strike 2.</p>
+	</footer>
+
+</body>
+</html>
